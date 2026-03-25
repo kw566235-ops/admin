@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل دخول المسوؤل</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: linear-gradient(135deg, #1a2f1a, #2D5A27); }
+        .login-box { background: white; padding: 3rem; border-radius: 24px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,0.3); }
+        .logo { font-size: 3rem; margin-bottom: 0.5rem; }
+        h2 { color: #2D5A27; margin-bottom: 0.5rem; }
+        p { color: #888; margin-bottom: 2rem; }
+        input { width: 100%; padding: 1rem; border: 2px solid #eee; border-radius: 12px; font-size: 1rem; text-align: center; outline: none; transition: border 0.3s; margin-bottom: 1rem; }
+        input:focus { border-color: #2D5A27; }
+        button { width: 100%; padding: 1rem; background: #2D5A27; color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        button:hover { background: #1a3d1a; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(45,90,39,0.3); }
+        .error { color: red; margin-top: 1rem; display: none; }
+        .hint { margin-top: 1rem; font-size: 0.85rem; color: #aaa; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <div class="logo">🏪</div>
+        <h2>لوحة تحكم المسؤول</h2>
+        <p>أدخل كلمة السر للدخول</p>
+        <input type="password" id="pass" placeholder="● ● ● ● ●" />
+        <button onclick="doLogin()">دخول</button>
+        <div class="error" id="err">❌ كلمة السر خاطئة!</div>
+        <div class="hint">كلمة السر الافتراضية: <strong>123</strong></div>
+    </div>
+
+    <script>
+        // Simple login - no Firebase needed for the gate
+        // Password is stored in localStorage if changed in settings
+        function doLogin() {
+            const pass = document.getElementById('pass').value;
+            const savedPass = localStorage.getItem('adminPass') || '123';
+            if (pass === savedPass) {
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                window.location.href = 'dashboard.html';
+            } else {
+                document.getElementById('err').style.display = 'block';
+                setTimeout(() => document.getElementById('err').style.display = 'none', 3000);
+            }
+        }
+
+        // Allow pressing Enter
+        document.getElementById('pass').addEventListener('keydown', e => {
+            if (e.key === 'Enter') doLogin();
+        });
+
+        // Redirect if already logged in
+        if (sessionStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>
